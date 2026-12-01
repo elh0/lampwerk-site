@@ -32,7 +32,11 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Install the browser (retries if Ubuntu's mirrors are slow)
+        run: |
+          npm install --no-save playwright
+          for i in 1 2 3; do npx playwright install --with-deps chromium && exit 0; sleep 30; done
+          exit 1
       - id: check
         run: node scripts/site-check.js
       - uses: actions/upload-artifact@v4
