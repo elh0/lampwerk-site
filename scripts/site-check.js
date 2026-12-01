@@ -109,7 +109,14 @@ function unreadableText() {
       }
       if (errors.length) fail(where, "script error: " + errors.slice(0, 3).join(" | "));
 
-      var text = await page.evaluate(unreadableText);
+      // Check every frame: some sites (eltio.studio) show their page in an iframe
+      var text = { checked: 0, bad: [] };
+      for (var f of page.frames()) {
+        try {
+          var ft = await f.evaluate(unreadableText);
+          text.checked += ft.checked; text.bad = text.bad.concat(ft.bad);
+        } catch (e) {}
+      }
       if (text.checked === 0) fail(where, "no visible text at all");
       if (text.bad.length) fail(where, text.bad.length + " bits of text can't be seen against their background, e.g. " + text.bad.slice(0, 3).join("; "));
 
@@ -123,9 +130,15 @@ function unreadableText() {
         if (su) signupUrls.add(su);
       }
 
-      (await page.evaluate(function () {
-        return [].slice.call(document.querySelectorAll("a[href]")).map(function (a) { return a.href; });
-      })).forEach(function (h) {
+      var hrefs = [];
+      for (var f2 of page.frames()) {
+        try {
+          hrefs = hrefs.concat(await f2.evaluate(function () {
+            return [].slice.call(document.querySelectorAll("a[href]")).map(function (a) { return a.href; });
+          }));
+        } catch (e) {}
+      }
+      hrefs.forEach(function (h) {
         var u = new URL(h);
         if (u.origin === origin && !/^(mailto|tel):/.test(h)) { u.hash = ""; links.add(u.href); }
       });
