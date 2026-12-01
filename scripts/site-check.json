@@ -1,0 +1,1 @@
+{"pages":[{"url":"https://lampwerk.com/","signup":true,"expect":[{"selector":"form[data-signup]"}]},{"url":"https://lampwerk.com/privacy/"},{"url":"https://lampwerk.com/support/"}]}

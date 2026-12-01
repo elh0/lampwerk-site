@@ -1,0 +1,67 @@
+# Live site check (lampwerk.com): every morning and a few minutes after every push to main
+# (once GitHub Pages has published it), open the live site on a desktop and
+# an iPhone and check it works and can be read. If it's broken, an issue
+# labelled site-down is opened (GitHub emails it); it's closed when fixed.
+# Run by hand: Actions → Live site check → Run workflow.
+
+name: Live site check
+
+on:
+  schedule:
+    - cron: "30 6 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: site-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Wait for GitHub Pages to publish the push
+        if: github.event_name == 'push'
+        run: sleep 300
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - id: check
+        run: node scripts/site-check.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-check
+          path: site-check/
+      - name: Report an outage
+        if: failure() && steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create site-down --color B60205 --description "Live site check failed" 2>/dev/null || true
+          body="$(cat site-check/report.md)
+
+          Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          open=$(gh issue list --label site-down --state open --json number --jq '.[0].number')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "Still broken.
+
+          $body"
+          else
+            gh issue create --title "Site down: live check failed $(date -u +'%d %b %H:%M') UTC" --label site-down --assignee "${{ github.repository_owner }}" --body "$body"
+          fi
+      - name: Close the outage once fixed
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --label site-down --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Fixed: the live site check passed $(date -u +'%d %b %H:%M') UTC."
+          done
