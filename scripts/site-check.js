@@ -78,6 +78,12 @@ function unreadableText() {
   return { checked: checked, bad: bad };
 }
 
+
+/* A frame's script can hang (video players, ads): give up on it after 10s */
+function withTimeout(promise, ms) {
+  return Promise.race([promise, new Promise(function (_, reject) { setTimeout(function () { reject(new Error("timed out")); }, ms); })]);
+}
+
 (async function () {
   var browser = await playwright.chromium.launch();
   var links = new Set();
@@ -88,6 +94,7 @@ function unreadableText() {
     for (var i = 0; i < config.pages.length; i++) {
       var spec = config.pages[i];
       var where = spec.url + " (" + DEVICES[d][0] + ")";
+      console.log("checking " + where);
       var context = await browser.newContext(DEVICES[d][1]);
       var page = await context.newPage();
       var errors = [];
@@ -113,7 +120,7 @@ function unreadableText() {
       var text = { checked: 0, bad: [] };
       for (var f of page.frames()) {
         try {
-          var ft = await f.evaluate(unreadableText);
+          var ft = await withTimeout(f.evaluate(unreadableText), 10000);
           text.checked += ft.checked; text.bad = text.bad.concat(ft.bad);
         } catch (e) {}
       }
@@ -133,9 +140,9 @@ function unreadableText() {
       var hrefs = [];
       for (var f2 of page.frames()) {
         try {
-          hrefs = hrefs.concat(await f2.evaluate(function () {
+          hrefs = hrefs.concat(await withTimeout(f2.evaluate(function () {
             return [].slice.call(document.querySelectorAll("a[href]")).map(function (a) { return a.href; });
-          }));
+          }), 10000));
         } catch (e) {}
       }
       hrefs.forEach(function (h) {
@@ -143,7 +150,7 @@ function unreadableText() {
         if (u.origin === origin && !/^(mailto|tel):/.test(h)) { u.hash = ""; links.add(u.href); }
       });
 
-      await page.screenshot({ path: "site-check/" + i + "-" + DEVICES[d][0] + ".png" });
+      await withTimeout(page.screenshot({ path: "site-check/" + i + "-" + DEVICES[d][0] + ".png" }), 20000).catch(function () {});
       if (!problems.some(function (p) { return p.indexOf(where) === 0; })) passed.push(where + ": OK (" + text.checked + " bits of text readable)");
       await context.close();
     }
@@ -151,6 +158,7 @@ function unreadableText() {
 
   // Links on the site go somewhere
   var api = await playwright.request.newContext();
+  console.log("checking " + links.size + " links");
   for (var link of links) {
     try {
       var r = await api.get(link, { timeout: 30000, maxRedirects: 5 });
