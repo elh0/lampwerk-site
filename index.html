@@ -15,7 +15,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Inter+Tight:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Inter+Tight:wght@500;600&display=swap">
 <style>
 :root {
   color-scheme: dark;
@@ -544,6 +544,100 @@ html { scroll-padding-top: 64px; }
 
 .foot { max-width: var(--wrap); margin-top: var(--secpad); border-top: 1px solid var(--ln); padding: 28px var(--gut) 48px; }
 
+
+/* ===== v2: tidier, Apple-style. Left-aligned heads on one edge, big tight type, fills not borders ===== */
+:root { --disp: "Inter Tight", "IBM Plex Sans", system-ui, sans-serif; --card: #161615; --card2: #1C1C1A; --r: 28px; }
+body { font-size: 17px; line-height: 1.47; letter-spacing: -.01em; }
+.eyebrow { font: 500 15px/1.2 var(--sans); letter-spacing: -.01em; text-transform: none; color: var(--tm); margin-bottom: 14px; }
+
+/* nav */
+.top { height: 52px; gap: 32px; background: rgba(14,14,13,.8); }
+.top .wm { font-size: 17px; }
+.btn { height: 34px; display: inline-flex; align-items: center; padding: 0 16px; font: 500 14px var(--sans); }
+.btn.big { height: 48px; padding: 0 26px; font-size: 16px; }
+
+/* hero */
+.hero { padding-top: 140px; padding-bottom: 84px; }
+.hero h1 { font: 600 clamp(48px, 8.4vw, 112px)/.98 var(--disp); letter-spacing: -.055em; }
+.hero .sub { font-size: clamp(18px, 1.7vw, 22px); max-width: 30ch; margin-top: 28px; }
+.hero .cta { margin-top: 40px; }
+.hero .txt { font-size: 16px; color: var(--gel); }
+
+.stage .app { border: 0; border-radius: var(--r); box-shadow: 0 60px 140px rgba(0,0,0,.7), 0 0 0 1px rgba(237,237,234,.06); }
+.stage .cap { font-size: 14px; color: var(--tm); }
+
+/* section heads: left, one edge for everything */
+.sec { padding-top: clamp(112px, 16vw, 200px); }
+.sh, .sh .lead2 { text-align: left; margin-left: 0; }
+.sh { max-width: 820px; margin-bottom: clamp(40px, 6vw, 72px); }
+.sh h2 { font: 600 clamp(38px, 5.6vw, 76px)/1.0 var(--disp); letter-spacing: -.05em; }
+.sh .lead2 { font-size: clamp(18px, 1.6vw, 21px); margin-top: 22px; }
+
+/* cards: fills, no borders, big radius */
+.panel, .tier, .ph-stage, .phone { border: 0; }
+.panel, .tier { background: var(--card); border-radius: var(--r); }
+.panel .hd, .tier .hd { font: 500 14px var(--sans); letter-spacing: -.01em; text-transform: none; padding: 24px 26px 0; color: var(--tm); }
+.panel .bd { padding: 18px 26px 26px; }
+.panel .ft, .tier .ft { padding: 0 26px 26px; font-size: 14px; }
+.panel h3 { font: 600 22px/1.15 var(--disp); letter-spacing: -.03em; margin-bottom: 8px; }
+.panel .mini, .link-demo { border-radius: 16px; }
+.grid3, .pass, .tiers { gap: 20px; }
+.chip { border-radius: 999px; }
+.segs { border: 0; background: var(--card2); border-radius: 999px; padding: 4px; }
+.segs button { border-radius: 999px; padding: 7px 14px; font-size: 14px; }
+
+/* AR: steps and phone share the wrap */
+.arrow { max-width: none; grid-template-columns: minmax(0,1fr) auto; }
+.arsteps li { padding-bottom: 36px; }
+.arsteps .n { font: 600 15px var(--disp); color: var(--gel); }
+.arsteps h3 { font: 600 24px/1.15 var(--disp); letter-spacing: -.03em; margin-bottom: 6px; }
+.arsteps p { font-size: 17px; }
+
+.pass { max-width: none; }
+
+/* compare */
+#compare .segs { margin: 0 0 28px; }
+#compare .cmp { max-width: none; font-size: 16px; }
+#compare .cmp + p { text-align: left; }
+
+/* sheet + order: controls left, document right */
+.sheetrow, .orow { max-width: none; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 56px; justify-items: stretch; text-align: left; align-items: start; }
+.sheetrow > div:first-child, .otext { align-items: flex-start; position: sticky; top: 96px; }
+.otext .to { max-width: none; }
+.printer, .order { justify-self: end; max-width: 560px; }
+.order { border-radius: 14px; }
+@media (max-width: 900px) { .sheetrow, .orow { grid-template-columns: 1fr; gap: 32px; } .sheetrow > div:first-child, .otext { position: static; } .printer, .order { justify-self: stretch; max-width: none; } }
+
+/* bento */
+.bento { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+.tile { background: var(--card); border-radius: var(--r); padding: 30px 28px; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
+.tile.wide { grid-column: span 2; }
+.tile.dark { background: var(--gel); color: #0B0B0A; }
+.tile.dark p { color: rgba(11,11,10,.7); }
+.tile b { font: 600 clamp(26px, 2.6vw, 34px)/1.05 var(--disp); letter-spacing: -.04em; }
+.tile .big { font: 600 clamp(56px, 6vw, 84px)/.9 var(--disp); letter-spacing: -.06em; }
+.tile .big small { font-size: .38em; letter-spacing: -.03em; color: var(--tm); margin-left: 4px; }
+.tile p { margin: 0; color: var(--tm); font-size: 16px; max-width: 34ch; }
+@media (max-width: 900px) { .bento { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .bento { grid-template-columns: 1fr; gap: 14px; } .tile.wide { grid-column: auto; } .tile { min-height: 0; padding: 26px 24px; } }
+
+/* price */
+.pr-top { justify-content: flex-start; }
+.tier .amt b { font-family: var(--disp); font-weight: 600; letter-spacing: -.055em; }
+.tier.pro { box-shadow: 0 0 0 1px rgba(255,194,26,.35); }
+.pr-small { text-align: left; }
+
+/* end */
+.endtext .su input[type=email] { height: 48px; border-radius: 999px; padding: 0 20px; background: var(--card); border: 0; }
+.su .btn { height: 48px; padding: 0 22px; }
+.ph-stage { border-radius: var(--r); background: radial-gradient(60% 50% at 50% 55%, #1c1c1a, var(--card) 70%); }
+
+.foot { font-size: 14px; }
+
+@media (max-width: 900px) { .arrow { grid-template-columns: 1fr; } }
+.pass { grid-template-columns: 1fr; max-width: 760px; }
+.pass > .panel:not(.big) { display: none; }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -559,7 +653,7 @@ html { scroll-padding-top: 64px; }
 </header>
 
 <div class="hero" id="plot">
-  <p class="eyebrow">Lighting plots for iPhone</p>
+  <p class="eyebrow">Lampwerk for iPhone</p>
   <h1>Walk the room. <br>Walk out with the plan.</h1>
   <p class="sub">Tag the set in AR. Get the light at talent, the power and a sheet for the gaffer.</p>
   <div class="cta"><a class="btn big" href="#join">Join the beta</a><a class="txt" href="#stage">Try the plot&nbsp;&darr;</a></div>
@@ -593,7 +687,7 @@ html { scroll-padding-top: 64px; }
 </div>
 
 <section class="sec" id="ar">
-  <div class="sh"><p class="eyebrow">01 &middot; Tag in AR</p><h2>Point at the floor. <br>Tag every head.</h2><p class="lead2">Talent&rsquo;s mark, then camera, then each lamp. Tap Done and the plan lays itself out. Have a go on the phone.</p></div>
+  <div class="sh"><p class="eyebrow">Tag in AR</p><h2>Point at the floor. <br>Tag every head.</h2><p class="lead2">Talent&rsquo;s mark, then camera, then each lamp. Tap Done and the plan lays itself out. Have a go on the phone.</p></div>
   <div class="arrow">
     <div class="artext">
             <ol class="arsteps">
@@ -613,7 +707,7 @@ html { scroll-padding-top: 64px; }
 </section>
 
 <section class="sec" id="features">
-  <div class="sh"><p class="eyebrow">02 &middot; On set</p><h2>The maths, done for you.</h2><p class="lead2">Real heads from a B7c to an 18K, the light at your subject, and amps on every 16&nbsp;A circuit.</p></div>
+  <div class="sh"><p class="eyebrow">On set</p><h2>The maths, done for you.</h2><p class="lead2">Real heads from a B7c to an 18K, the light at your subject, and amps on every 16&nbsp;A circuit.</p></div>
   <div class="grid3">
     <div class="panel"><div class="hd"><span>Library</span><span class="mono" id="lib-i">1/9</span></div>
       <div class="bd"><div class="mini"><svg id="lib" viewBox="0 0 300 130" aria-hidden="true"></svg></div><h3 style="margin-top:12px" id="lib-name">—</h3><p class="mono" id="lib-spec" style="font-size:12px">—</p></div>
@@ -629,7 +723,7 @@ html { scroll-padding-top: 64px; }
 </section>
 
 <section class="sec" id="pass">
-  <div class="sh"><p class="eyebrow">03 &middot; Live link</p><h2>Send a link. <br>Anyone can open it.</h2><p class="lead2">The best boy, the genny op and production open it on any phone. No app, no sign-up, and it updates when you move a lamp.</p></div>
+  <div class="sh"><p class="eyebrow">Live link &middot; coming soon</p><h2>Send a link. <br>Anyone can open it.</h2><p class="lead2">The best boy, the genny op and production open it on any phone. No app, no sign-up, and it updates when you move a lamp.</p></div>
   <div class="pass">
     <div class="panel big"><div class="hd"><span>Live link</span><span class="mono" style="color:var(--gel)">Free</span></div>
       <div class="bd">
@@ -651,14 +745,14 @@ html { scroll-padding-top: 64px; }
 
 
 <section class="sec" id="compare">
-  <div class="sh"><p class="eyebrow">Then &amp; now</p><h2>You know the one.</h2><p class="lead2">Grey circles labelled light, a phone turned sideways, and paying before it&rsquo;ll save. Those apps got us through a lot of shoots. They haven&rsquo;t changed much since.</p></div>
+  <div class="sh"><p class="eyebrow">Then and now</p><h2>You know the one.</h2><p class="lead2">Grey circles labelled light, a phone turned sideways, and paying before it&rsquo;ll save. Those apps got us through a lot of shoots. They haven&rsquo;t changed much since.</p></div>
     <div class="segs" id="vs-tabs" role="group" aria-label="Compare with"></div>
   <table class="cmp" id="vs"></table>
   <p class="tm" style="font-size:12px;margin-top:10px">From App Store listings, makers' pages and reviews, October 2026. A dash means we couldn't confirm it.</p>
 </section>
 
 <section class="sec" id="sheet">
-  <div class="sh"><p class="eyebrow">04 &middot; Gaffer sheet</p><h2>One page for the gaffer.</h2><p class="lead2">Every head, its gel, the light at subject and the power. Black on white, so it survives the photocopier on the truck.</p></div>
+  <div class="sh"><p class="eyebrow">Gaffer sheet</p><h2>One page for the gaffer.</h2><p class="lead2">Every head, its gel, the light at subject and the power. Black on white, so it survives the photocopier on the truck.</p></div>
   <div class="sheetrow">
     <div>
             <div class="segs" id="sh-fmt" role="group" aria-label="Send as" style="margin-top:8px"><button type="button" data-f="pdf" aria-pressed="true">PDF</button><button type="button" data-f="image" aria-pressed="false">Image</button><button type="button" data-f="text" aria-pressed="false">Text</button></div>
@@ -686,7 +780,7 @@ html { scroll-padding-top: 64px; }
 </section>
 
 <section class="sec" id="order">
-  <div class="sh"><p class="eyebrow">05 &middot; Hire order &middot; Pro</p><h2>The order writes itself.</h2><p class="lead2">Stands, cable, distro and a genny size from the heads on your plot. Sent from your own Mail, so the hire desk replies as usual.</p></div>
+  <div class="sh"><p class="eyebrow">Hire order &middot; Pro</p><h2>The order writes itself.</h2><p class="lead2">Stands, cable, distro and a genny size from the heads on your plot. Sent from your own Mail, so the hire desk replies as usual.</p></div>
   <div class="orow">
     <div class="otext">
             <div class="to"><label for="o-to">Kit house</label><input id="o-to" type="text" placeholder="Your usual hire desk" autocomplete="off" maxlength="40"></div>
@@ -701,6 +795,17 @@ html { scroll-padding-top: 64px; }
       <div class="gen"><span>Genny, suggested</span><b id="o-gen">— kVA</b></div>
       <div class="foot2"><span id="o-sum">—</span><span>Check every line before it goes</span></div>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="more">
+  <div class="sh"><p class="eyebrow">Made for set</p><h2>Built for a long day on the floor.</h2></div>
+  <div class="bento">
+    <div class="tile wide"><b>Works offline.</b><p>Plotting, the maths, the sheet and the order all work in the basement with no signal.</p></div>
+    <div class="tile"><span class="big">16&nbsp;A</span><p>Every circuit checked as you add heads.</p></div>
+    <div class="tile"><span class="big">230<small>/120&nbsp;V</small></span><p>UK and US power.</p></div>
+    <div class="tile"><b>Real heads.</b><p>From a B7c to an 18K, with real output and draw.</p></div>
+    <div class="tile"><b>Wide, close, reverse.</b><p>One plan, three setups. Each remembers which lamps are on.</p></div>
   </div>
 </section>
 
@@ -1008,7 +1113,7 @@ function drawSheet(){var on=S.items.filter(isOn);$("#sh-shot").textContent="SETU
 if("IntersectionObserver" in window&&!RM){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Array.prototype.forEach.call(e.target.querySelectorAll(".rv"),function(r,i){r.style.transitionDelay=(i*.12)+"s"});e.target.classList.add("in");io.disconnect()}})},{threshold:.25});io.observe($("#paper"))}else $("#paper").classList.add("in");
 
 /* ---------- tabs follow the scroll ---------- */
-var secs=["plot","ar","features","pass","compare","sheet","order","price","end"];
+var secs=["plot","ar","features","pass","compare","sheet","order","more","price","end"];
 addEventListener("scroll",function(){var y=innerHeight*.35,cur="plot";secs.forEach(function(id){var e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<y)cur=id});Array.prototype.forEach.call(document.querySelectorAll("#tabs a"),function(a){var on=a.getAttribute("href")==="#"+cur;if(on&&!a.classList.contains("cur")){var tb=a.parentNode;if(tb.scrollWidth>tb.clientWidth)tb.scrollTo({left:Math.max(0,a.offsetLeft-tb.clientWidth/2+a.offsetWidth/2),behavior:RM?"auto":"smooth"})}a.classList.toggle("cur",on)})},{passive:true});
 
 /* ---------- boot ---------- */
