@@ -548,6 +548,7 @@ html { scroll-padding-top: 64px; }
 /* ===== v2: tidier, Apple-style. Left-aligned heads on one edge, big tight type, fills not borders ===== */
 :root { --disp: "Inter Tight", "IBM Plex Sans", system-ui, sans-serif; --card: #161615; --card2: #1C1C1A; --r: 28px; }
 body { font-size: 17px; line-height: 1.47; letter-spacing: -.01em; }
+svg text { letter-spacing: 0; } /* the plots are drawn in metres, so the page's px tracking would pile the letters up */
 .eyebrow { font: 500 15px/1.2 var(--sans); letter-spacing: -.01em; text-transform: none; color: var(--tm); margin-bottom: 14px; }
 
 /* nav */
@@ -578,6 +579,7 @@ body { font-size: 17px; line-height: 1.47; letter-spacing: -.01em; }
 .panel, .tier { background: var(--card); border-radius: var(--r); }
 .panel .hd, .tier .hd { font: 500 14px var(--sans); letter-spacing: -.01em; text-transform: none; padding: 24px 26px 0; color: var(--tm); }
 .panel .bd { padding: 18px 26px 26px; }
+.tier .bd { padding: 18px 26px 22px; }
 .panel .ft, .tier .ft { padding: 0 26px 26px; font-size: 14px; }
 .panel h3 { font: 600 22px/1.15 var(--disp); letter-spacing: -.03em; margin-bottom: 8px; }
 .panel .mini, .link-demo { border-radius: 16px; }
